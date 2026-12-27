@@ -2,7 +2,7 @@
 
 **Resultado del montaje** · La BIOS mostró `TPM20 Device Found`. El arranque seguro quedó activo. Tras varios bloqueos, Windows arrancó al terminar la reparación automática. Falta comprobar que el TPM esté listo en Windows y que el equipo arranque de forma estable en frío.
 
-[Esquema imprimible](esquema.pdf) · [BIOS modificada, FPT y controladores](DESCARGAS.md) · [Comprobación de Windows](comprobar.ps1)
+[▶ Vídeo del montaje · 40 s · MP4](https://raw.githubusercontent.com/AdolfoCasMar/Huananzhi-X99-TF-TPM-2.0/main/montaje-X99-TF.mp4) · [Esquema imprimible](esquema.pdf) · [BIOS modificada, FPT y controladores](DESCARGAS.md) · [Comprobación de Windows](comprobar.ps1)
 
 ## 1. Identificar el equipo antes de cambiar nada
 
@@ -15,6 +15,20 @@ La primera pista engañosa fue el nombre que daba Windows. La placa llevaba **X9
 | Identificación de FPT | Intel C610 Series, W25Q128BV, EF4018, 16 MiB |
 | Módulo externo | PCB verde MRS121C, JTPM Ver 2.0, LPC, 14 posiciones con una ausente |
 | Adaptación | Cables individuales hasta DEBUG1, 10 posiciones con una ausente |
+
+### Cómo reconocer el módulo de Amazon
+
+[**Módulo TPM 2.0 de interfaz LPC de 14 pines, verde** · Amazon España · B0CNXR8D51](https://www.amazon.es/dp/B0CNXR8D51)
+
+La referencia procede de la captura del pedido. En el título se lee «para Módulo Tpm 2.0 Cifrado Fuerte Interfaz LPC de 14 Pines». La ficha puede cambiar. Antes de comprar, compara las dos caras y la posición del hueco con tu módulo.
+
+![Dibujo de ambas caras del módulo MRS121C](modulo.svg)
+
+*Ilustración basada en las fotografías del montaje. No está a escala y no indica la numeración de los contactos.*
+
+- **Cara del chip** · PCB verde con flecha junto al conector negro y la inscripción JTPM Ver:2.0.
+- **Reverso** · Inscripciones MRS121C y 14-1Pin. MRS121C identifica la placa del módulo. La referencia exacta del circuito integrado requiere leer el encapsulado.
+- **Conector** · Dos filas de siete posiciones. Verifica que la interfaz sea LPC y que el vendedor publique la misma distribución de señales.
 
 En PowerShell, ejecuta cada línea por separado. El formato de lista evita que desaparezcan campos al combinar consultas.
 
